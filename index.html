@@ -26,6 +26,13 @@ a{color:#58a6ff}.foot{color:#8b949e;font-size:13px;margin-top:40px;border-top:1p
 <h1>Wellington Fick <span>— production engineering, live</span></h1>
 <p class="sub">Solo-built systems in production. Metrics sourced from the run ledger, not estimates. <a href="https://github.com/tomfickk-cpu">github.com/tomfickk-cpu</a></p>
 
+<div class="grid" id="live">
+<div class="card"><div class="n" id="gh-stars">—</div><div class="l">GitHub stars</div><div class="s">live from api.github.com</div></div>
+<div class="card"><div class="n" id="gh-followers">—</div><div class="l">followers</div><div class="s">live</div></div>
+<div class="card"><div class="n" id="gh-forks">—</div><div class="l">forks</div><div class="s">live</div></div>
+<div class="card"><div class="n" id="gh-repos">—</div><div class="l">public repos</div><div class="s">live</div></div>
+</div>
+
 <div class="grid">
 <div class="card"><div class="n">916</div><div class="l">typed agents routed</div><div class="s">intent + confidence</div></div>
 <div class="card"><div class="n">1,115</div><div class="l">automated tests</div><div class="s">coverage gates on</div></div>
@@ -60,5 +67,17 @@ a{color:#58a6ff}.foot{color:#8b949e;font-size:13px;margin-top:40px;border-top:1p
 
 <p class="foot">Snapshot of production metrics · Source code is commercial — architecture and metrics published, implementation under NDA · <a href="https://github.com/tomfickk-cpu">GitHub</a> · <a href="https://speedsand.com.br">Live product</a></p>
 </div>
+<script>
+(async()=>{
+try{
+const u=await(await fetch('https://api.github.com/users/tomfickk-cpu')).json();
+const rs=await(await fetch('https://api.github.com/users/tomfickk-cpu/repos?per_page=100')).json();
+document.getElementById('gh-stars').textContent=rs.reduce((a,r)=>a+(r.stargazers_count||0),0);
+document.getElementById('gh-forks').textContent=rs.reduce((a,r)=>a+(r.forks_count||0),0);
+document.getElementById('gh-repos').textContent=u.public_repos||rs.length;
+document.getElementById('gh-followers').textContent=u.followers||0;
+}catch(e){document.getElementById('live').style.display='none'}
+})();
+</script>
 </body>
 </html>
