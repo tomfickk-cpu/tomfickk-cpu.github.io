@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wellington Fick — Production Metrics</title>
+<style>
+*{margin:0;box-sizing:border-box}body{background:#0a0e14;color:#c9d1d9;font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:48px 20px}
+h1{font-size:28px;color:#fff}h1 span{color:#58a6ff}.sub{color:#8b949e;margin:8px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:36px}
+.card{background:#0d1117;border:1px solid #21262d;border-radius:10px;padding:20px}
+.card .n{font-size:34px;font-weight:700;color:#58a6ff}.card .l{color:#8b949e;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.card .s{color:#3fb950;font-size:12px;margin-top:6px}
+h2{color:#fff;font-size:18px;margin:32px 0 12px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 12px;border-bottom:1px solid #21262d;text-align:left;font-size:14px}
+th{color:#8b949e;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px}.live{background:#12351d;color:#3fb950}.ops{background:#1f2d3d;color:#58a6ff}
+.log{font:12.5px/1.7 ui-monospace,Menlo,monospace;background:#0d1117;border:1px solid #21262d;border-radius:10px;padding:20px;overflow-x:auto}
+.log .t{color:#8b949e}.log .ok{color:#3fb950}.log .warn{color:#d29922}.log .route{color:#58a6ff}
+a{color:#58a6ff}.foot{color:#8b949e;font-size:13px;margin-top:40px;border-top:1px solid #21262d;padding-top:20px}
+.blink{animation:b 1.2s infinite}@keyframes b{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Wellington Fick <span>— production engineering, live</span></h1>
+<p class="sub">Solo-built systems in production. Metrics sourced from the run ledger, not estimates. <a href="https://github.com/tomfickk-cpu">github.com/tomfickk-cpu</a></p>
+
+<div class="grid">
+<div class="card"><div class="n">916</div><div class="l">typed agents routed</div><div class="s">intent + confidence</div></div>
+<div class="card"><div class="n">1,115</div><div class="l">automated tests</div><div class="s">coverage gates on</div></div>
+<div class="card"><div class="n">90.4%</div><div class="l">run success rate</div><div class="s">ledger-verified</div></div>
+<div class="card"><div class="n">&lt;1s</div><div class="l">routing latency</div><div class="s">per dispatch</div></div>
+<div class="card"><div class="n">491</div><div class="l">LLM models in gateway</div><div class="s">9+ providers</div></div>
+<div class="card"><div class="n">7</div><div class="l">systems in production</div><div class="s">team of one</div></div>
+</div>
+
+<h2>Systems in production</h2>
+<table>
+<tr><th>System</th><th>Domain</th><th>Status</th></tr>
+<tr><td>Orchestration platform</td><td>Multi-agent DAG execution, durable queue, replayable ledger</td><td><span class="pill live">● live</span></td></tr>
+<tr><td>WhatsApp AI agent (voice+text)</td><td>Multi-provider LLM routing, neural TTS, self-healing</td><td><span class="pill live">● 24/7</span></td></tr>
+<tr><td>LLM gateway</td><td>Circuit breakers, credential rotation, cost tiering</td><td><span class="pill live">● live</span></td></tr>
+<tr><td>Speedsand e-commerce</td><td>Next.js · Pix checkout → <a href="https://speedsand.com.br">speedsand.com.br</a></td><td><span class="pill live">● billing</span></td></tr>
+<tr><td>Restaurant POS + KDS</td><td>Counter sales + real-time kitchen display</td><td><span class="pill ops">operating</span></td></tr>
+<tr><td>ContaCerta AI</td><td>Accounting automation · FastAPI + TS</td><td><span class="pill ops">operating</span></td></tr>
+<tr><td>Walk-out detection (CV)</td><td>ReID multi-camera, no facial recognition — LGPD</td><td><span class="pill ops">operating</span></td></tr>
+</table>
+
+<h2>Ledger — recent runs <span class="blink" style="color:#3fb950">●</span></h2>
+<div class="log">
+<span class="t">14:02:11</span> <span class="route">route</span> intent="fix-whatsapp-agent-regression" → agent=<b>fullstack-engineer</b> conf=0.94 wave=1<br>
+<span class="t">14:02:12</span> <span class="route">route</span> intent="audit-llm-fallback-chain" → agent=<b>llm-ops</b> conf=0.91 wave=1<br>
+<span class="t">14:02:38</span> <span class="ok">ok</span> wave=1 steps=2 latency=26s cost=$0.003 ledger=#1158<br>
+<span class="t">14:03:05</span> <span class="route">route</span> intent="apply-job:truelogic-mlops" → agent=<b>browser-automation</b> conf=0.88 wave=1<br>
+<span class="t">14:03:51</span> <span class="ok">ok</span> application submitted · ashby mutation confirmed ledger=#1159<br>
+<span class="t">14:04:12</span> <span class="warn">warn</span> provider=ddgw latency=50.4s p95 — fallback chain armed (sonnet→glm→local)<br>
+<span class="t">14:04:19</span> <span class="ok">ok</span> whatsapp-agent reply quality restored · self-healed
+</div>
+
+<p class="foot">Snapshot of production metrics · Source code is commercial — architecture and metrics published, implementation under NDA · <a href="https://github.com/tomfickk-cpu">GitHub</a> · <a href="https://speedsand.com.br">Live product</a></p>
+</div>
+</body>
+</html>
