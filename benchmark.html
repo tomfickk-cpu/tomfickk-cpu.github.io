@@ -55,7 +55,14 @@ a{color:var(--acc)}
 <tr><td>Sonnet list-price equivalent</td><td class="n">$42.68</td></tr>
 <tr><td>Opus list-price equivalent</td><td class="n">$213.41</td></tr>
 </table>
-<div class="bar"><i style="width:1.5%"></i></div><p class="mut">Real spend vs. Opus equivalent — same tokens, same sessions.</p>
+<svg viewBox="0 0 960 190" width="100%" style="margin:18px 0" role="img" aria-label="Cost comparison chart">
+<style>text{font:13px 'Segoe UI',sans-serif;fill:#8b98ab}.v{font-weight:700;fill:#e6edf6}</style>
+<g><text x="0" y="30">Orchestrator stack (real)</text><rect x="190" y="14" width="4" height="20" rx="2" fill="#3fd68f"/><text class="v" x="204" y="30">$3.46</text></g>
+<g><text x="0" y="88">Claude Sonnet (same tokens)</text><rect x="190" y="72" width="154" height="20" rx="2" fill="#ffb454"/><text class="v" x="354" y="88">$46.65</text></g>
+<g><text x="0" y="146">Claude Opus (same tokens)</text><rect x="190" y="130" width="770" height="20" rx="2" fill="#ff6b6b"/><text class="v" x="190" y="168">$233.25</text></g>
+<line x1="190" y1="6" x2="190" y2="170" stroke="#1e2836"/>
+</svg>
+<p class="mut">Same measured token workload — only the pricing model changes. Real bar is 0.4% of Opus bar (not to scale minimum).</p>
 
 <h2>Source B — OmniRoute gateway logs (6 days production)</h2>
 <table>
@@ -87,6 +94,15 @@ a{color:var(--acc)}
  <li>Honest caveat: models differ in output quality — this benchmark compares <i>cost per unit of work completed</i> on the same task mix the stack actually ran, not identical generations.</li>
 </ol>
 
-<p class="mut" style="margin-top:28px">Generated from production telemetry — tomfickk-cpu · <a href="/">live metrics</a></p>
+<p class="mut" style="margin-top:28px">Generated from production telemetry — refreshes weekly · tomfickk-cpu · <a href="/">live metrics</a></p>
 </main>
+<script>
+(async()=>{try{
+const d=await(await fetch('benchmark-data.json?'+Date.now())).json();
+const $=id=>document.getElementById(id);const m=n=>'$'+Number(n).toFixed(2);
+$('real').textContent=m(d.totals.realUSD);$('sonnet').textContent=m(d.totals.sonnetUSD);
+$('opus').textContent=m(d.totals.opusUSD);$('ratio').textContent=d.totals.ratioOpus+'×';
+document.querySelector('.sub').insertAdjacentHTML('beforeend',' <span style="color:#3fd68f">· updated '+d.updated+'</span>');
+}catch(e){}})();
+</script>
 </html>

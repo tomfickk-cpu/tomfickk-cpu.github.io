@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-05",
+  "totals": {
+    "realUSD": 3.46,
+    "sonnetUSD": 46.65,
+    "opusUSD": 233.25,
+    "ratioOpus": 67
+  },
+  "serve": {
+    "sessions": 26,
+    "tin": 3646050,
+    "tout": 328988,
+    "reasoning": 160055,
+    "cacheRead": 81358640,
+    "model": "glm-5.3-flash",
+    "costUSD": 3.20,
+    "sonnetUSD": 42.68,
+    "opusUSD": 213.41
+  },
+  "gateway": {
+    "calls": 612,
+    "tin": 510000,
+    "tout": 160000,
+    "costUSD": 0.26,
+    "sonnetUSD": 3.97,
+    "opusUSD": 19.84
+  }
+}
