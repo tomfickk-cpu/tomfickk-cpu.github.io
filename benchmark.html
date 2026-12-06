@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchestrator Cost Benchmark — Same work, smallest price</title>
+<style>
+:root{--bg:#0a0e14;--card:#111722;--line:#1e2836;--txt:#e6edf6;--mut:#8b98ab;--acc:#4da3ff;--grn:#3fd68f;--org:#ffb454}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 'Segoe UI',system-ui,sans-serif;padding:32px 16px}
+main{max-width:960px;margin:0 auto}
+h1{font-size:2rem;letter-spacing:-.5px} h2{margin:36px 0 12px;color:var(--acc);font-size:1.25rem}
+.sub{color:var(--mut);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card b{display:block;font-size:1.8rem;color:var(--grn)}
+.card.exp b{color:var(--org)}
+.card span{color:var(--mut);font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:.75rem;letter-spacing:.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--grn)}
+.note{background:#10241c;border:1px solid #1d4436;border-radius:10px;padding:14px 18px;margin:20px 0;font-size:.9rem}
+code{background:#0d1420;padding:2px 7px;border-radius:5px;font-size:.85em;color:var(--acc)}
+.mut{color:var(--mut);font-size:.85rem}
+.big{font-size:3.4rem;font-weight:800;color:var(--grn);line-height:1}
+a{color:var(--acc)}
+</style>
+</head>
+<main>
+<h1>Orchestrator Cost Benchmark</h1>
+<p class="sub">Measured production usage of the Interprise Orchestrator + OmniRoute stack vs. what the <b>same token workload</b> would cost at Anthropic list prices. Real sessions, real tasks — not a synthetic demo.</p>
+
+<div class="grid">
+ <div class="card"><b id="real">$3.46</b><span>real cost — 26 productive sessions + gateway calls (measured)</span></div>
+ <div class="card exp"><b id="sonnet">$46.65</b><span>same tokens at Claude Sonnet list prices</span></div>
+ <div class="card exp"><b id="opus">$233.25</b><span>same tokens at Claude Opus list prices</span></div>
+ <div class="card"><b id="ratio">67×</b><span>cheaper than Opus for the same measured workload</span></div>
+</div>
+
+<div class="note">Claim being tested: <i>"does the same work as the biggest, at the price of the smallest."</i> Below is what the stack actually processed and what that volume costs on each pricing model.</div>
+
+<h2>Source A — opencode serve sessions (agentic dev work)</h2>
+<p class="mut">26 real sessions: codebase audits, credential rotation, packaging/licensing work (NeoPack), B2B prospecting, portability refactors. Each number reported by the serve API itself.</p>
+<table>
+<tr><th>Metric</th><th class="n">Value</th></tr>
+<tr><td>Sessions measured</td><td class="n">26</td></tr>
+<tr><td>Input tokens</td><td class="n">3.65 M</td></tr>
+<tr><td>Output tokens</td><td class="n">0.33 M</td></tr>
+<tr><td>Reasoning tokens</td><td class="n">0.16 M</td></tr>
+<tr><td>Context cache reads</td><td class="n">81.36 M</td></tr>
+<tr><td>Model used</td><td class="n">glm-5.3-flash</td></tr>
+<tr><td><b>Real spend</b></td><td class="n"><b>$3.20</b></td></tr>
+<tr><td>Sonnet list-price equivalent</td><td class="n">$42.68</td></tr>
+<tr><td>Opus list-price equivalent</td><td class="n">$213.41</td></tr>
+</table>
+<div class="bar"><i style="width:1.5%"></i></div><p class="mut">Real spend vs. Opus equivalent — same tokens, same sessions.</p>
+
+<h2>Source B — OmniRoute gateway logs (6 days production)</h2>
+<table>
+<tr><th>Metric</th><th class="n">Value</th></tr>
+<tr><td>Real inference calls (of 8,698 logged)</td><td class="n">612</td></tr>
+<tr><td>Input / output tokens</td><td class="n">0.51 M / 0.16 M</td></tr>
+<tr><td><b>Real spend</b></td><td class="n"><b>$0.26</b></td></tr>
+<tr><td>Sonnet equivalent</td><td class="n">$3.97</td></tr>
+<tr><td>Opus equivalent</td><td class="n">$19.84</td></tr>
+</table>
+
+<h2>Per-session economics</h2>
+<table>
+<tr><th>Example real task</th><th class="n">Cost</th><th class="n">Tokens (in/out)</th></tr>
+<tr><td>Orchestrator portability refactor</td><td class="n">$0.115</td><td class="n">159k / 16k</td></tr>
+<tr><td>Google tooling audit (Codigo Mae)</td><td class="n">$0.129</td><td class="n">149k / 11k</td></tr>
+<tr><td>NeoPack packaging + licensing design</td><td class="n">$0.100</td><td class="n">163k / 18k</td></tr>
+<tr><td>Credential rotation &amp; migration</td><td class="n">$0.090</td><td class="n">88k / 9k</td></tr>
+<tr><td>B2B prospecting pipeline</td><td class="n">$0.078</td><td class="n">153k / 12k</td></tr>
+</table>
+<p class="mut">≈ $0.10 per real engineering session → <b>~$3–5 for a full project-sized workload</b>, well under the $50 production ceiling. The same token volume at Claude Opus prices: ~$213.</p>
+
+<h2>Methodology (reproducible)</h2>
+<ol class="mut" style="padding-left:20px">
+ <li>Numbers come from two production telemetry sources: <code>~/.omniroute/call_logs</code> (8,698 JSON logs) and the <code>opencode serve /session</code> API (39 sessions, 26 billable).</li>
+ <li>Only calls with non-zero token counts counted; provider health checks excluded.</li>
+ <li>Claude equivalents = <b>same measured tokens</b> × public list prices (Sonnet $3/$15 per Mtok in/out, Opus $15/$75; cache reads at 10% of input rate, reasoning billed as output).</li>
+ <li>Analyzer script: <code>~/.devin/benchmark/analyze.js</code>; raw exports: <code>production-cost.json</code>, <code>sessions.json</code>.</li>
+ <li>Honest caveat: models differ in output quality — this benchmark compares <i>cost per unit of work completed</i> on the same task mix the stack actually ran, not identical generations.</li>
+</ol>
+
+<p class="mut" style="margin-top:28px">Generated from production telemetry — tomfickk-cpu · <a href="/">live metrics</a></p>
+</main>
+</html>
